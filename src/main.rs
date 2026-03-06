@@ -7,7 +7,10 @@ use crate::errors::app_error::AppError;
 use models::number::Number;
 use services::base_converter::BaseConverter;
 use services::bitwise::Bitwise;
+use services::codec::Codec;
 use utils::input::{read_input, read_string};
+
+const CODEC_DICT_PATH: &str = "src/files/codec_dict.txt";
 
 fn print_menu() {
     println!("\nChoose an option:");
@@ -16,6 +19,7 @@ fn print_menu() {
     println!("2) Decimal to Base N");
     println!("3) Base N to Base M");
     println!("4) Bitwise Operations");
+    println!("5) Variable-length Codec (encode / decode)");
 }
 
 fn handle_choice(choice: u32) -> Result<(), AppError> {
@@ -109,6 +113,44 @@ fn handle_choice(choice: u32) -> Result<(), AppError> {
             match result {
                 Ok(r)  => println!("\n-> Result (binary): {}\n", r),
                 Err(e) => eprintln!("Error: {:?}", e),
+            }
+        }
+        5 => {
+            let codec = Codec::from_file(CODEC_DICT_PATH)?;
+
+            println!("Enter operation (ENCODE / DECODE): ");
+            let op = read_string()?;
+
+            match op.to_uppercase().as_str() {
+                "ENCODE" => {
+                    println!("Enter the message to encode: ");
+                    let message = read_string()?;
+                    match codec.encode(&message) {
+                        Ok(bytes) => {
+                            let hex: Vec<String> = bytes.iter().map(|b| format!("{:02X}", b)).collect();
+                            let bin: Vec<String> = bytes.iter().map(|b| format!("{:08b}", b)).collect();
+                            println!("\n-> Hex: {}", hex.join(" "));
+                            println!("-> Bin: {}\n", bin.join(" "));
+                        }
+                        Err(e) => eprintln!("Error: {:?}", e),
+                    }
+                }
+                "DECODE" => {
+                    println!("Enter hex bytes (space-separated, e.g. B2 3F): ");
+                    let input = read_string()?;
+                    let bytes: Result<Vec<u8>, AppError> = input
+                        .split_whitespace()
+                        .map(|h| u8::from_str_radix(h, 16).map_err(|_| AppError::ParseError))
+                        .collect();
+                    match bytes {
+                        Ok(b) => match codec.decode(&b) {
+                            Ok(msg) => println!("\n-> Decoded message: {}\n", msg),
+                            Err(e) => eprintln!("Error: {:?}", e),
+                        },
+                        Err(e) => eprintln!("Error parsing hex input: {:?}", e),
+                    }
+                }
+                _ => eprintln!("Invalid operation"),
             }
         }
         _ => {

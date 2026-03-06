@@ -1,8 +1,6 @@
-
 use crate::errors::app_error::AppError;
 use crate::models::number::Number;
 
-// 0-9, A-Z, a-z, +, /  → supports bases up to 64
 const DIGITS: &[u8] = b"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+/";
 
 pub struct BaseConverter;

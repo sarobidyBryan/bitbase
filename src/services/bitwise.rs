@@ -66,8 +66,6 @@ impl Bitwise {
         Ok(Self::trim_zeros(&a[..a.len() - n]).to_string())
     }
 
-    /// Set the bit at `pos` (0 = rightmost / LSB) to `val` ('0' or '1').
-    /// Extends the string with leading zeros if `pos` exceeds the current length.
     pub fn set_bit(a: &str, pos: u32, val: char) -> Result<String, AppError> {
         Self::validate(a)?;
         if val != '0' && val != '1' {
@@ -76,7 +74,7 @@ impl Bitwise {
         let pos = pos as usize;
         let len = a.len().max(pos + 1);
         let mut chars: Vec<char> = format!("{:0>width$}", a, width = len).chars().collect();
-        chars[len - 1 - pos] = val;  // convert LSB-index to left-to-right index
+        chars[len - 1 - pos] = val;
         let result: String = chars.into_iter().collect();
         Ok(Self::trim_zeros(&result).to_string())
     }
