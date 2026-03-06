@@ -1,0 +1,10 @@
+# Variable-length prefix code dictionary
+# Format: CHAR CODE
+# - CHAR : single character to encode
+# - CODE : binary string (prefix-free, i.e. no code is prefix of another)
+# Lines starting with # are comments. Blank lines are ignored.
+
+E 0
+A 10
+T 110
+N 111

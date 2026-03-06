@@ -17,11 +17,12 @@ Choose an option:
 2) Decimal to Base N
 3) Base N to Base M
 4) Bitwise Operations
+5) Variable-length Codec (encode / decode)
 ```
 
 ### Base conversions
 - **Base N -> Decimal** — convert any base-N number to base 10
-- **Decimal -> Base N** — convert a decimal number to any target base
+- **Decimal -> Base N** — convert a decimal number to any target base (supports up to base 64: `0-9`, `A-Z`, `a-z`, `+`, `/`)
 - **Base N -> Base M** — convert directly between two arbitrary bases
 
 ### Bitwise operations (binary strings in, binary string out)
@@ -33,6 +34,13 @@ Choose an option:
 | `SL`      | Shift left by N positions |
 | `SR`      | Shift right by N positions |
 | `SET_BIT` | Set a specific bit (by position from LSB) to 0 or 1 |
+
+### Variable-length codec (encode / decode)
+Uses a prefix-free code dictionary loaded from `src/files/codec_dict.txt`.
+- **ENCODE** — pack a text message into bytes using variable-length binary codes
+- **DECODE** — decode space-separated hex bytes back into a message
+
+The dictionary is plain text (`CHAR CODE` per line) and can be swapped freely to change the coding scheme.
 
 ---
 
@@ -52,16 +60,19 @@ That's it.
 
 ```
 src/
-├── main.rs               # Entry point, menu loop, user interaction
+├── main.rs
 ├── errors/
-│   └── app_error.rs      # Custom error types
+│   └── app_error.rs
+├── files/
+│   └── codec_dict.txt
 ├── models/
-│   └── number.rs         # Number model (value + base)
+│   └── number.rs
 ├── services/
-│   ├── base_converter.rs # Base conversion logic
-│   └── bitwise.rs        # Bitwise operations on binary strings
+│   ├── base_converter.rs
+│   ├── bitwise.rs
+│   └── codec.rs
 └── utils/
-    └── input.rs          # Input reading helpers (u32 and string)
+    └── input.rs
 ```
 
 The code tries to follow clean separation of concerns: services hold the logic, utils handle I/O, and `main.rs` just wires everything together.

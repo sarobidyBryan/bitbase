@@ -3,4 +3,5 @@ pub enum AppError {
     InvalidDigit,
     InvalidBase,
     ParseError,
+    UnknownChar,
 }
