@@ -22,10 +22,10 @@ fn handle_choice(choice: u32) -> Result<(), AppError> {
     match choice {
         1 => {
             println!("Enter the number: ");
-            let value = read_input()?;
+            let value = read_string()?;
             println!("Enter the base: ");
             let base = read_input()?;
-            let number = Number::new(value.to_string(), base);
+            let number = Number::new(value, base);
             println!("");
             match BaseConverter::base_n_to_decimal(&number) {
                 Ok(result) => println!("-> Decimal value: {}", result),
@@ -47,12 +47,12 @@ fn handle_choice(choice: u32) -> Result<(), AppError> {
         }
         3 => {
             println!("Enter the number: ");
-            let value = read_input()?;
+            let value = read_string()?;
             println!("Enter the current base: ");
             let current_base = read_input()?;
             println!("Enter the target base: ");
             let target_base = read_input()?;
-            let number = Number::new(value.to_string(), current_base);
+            let number = Number::new(value, current_base);
             println!("");
             match BaseConverter::convert_base_n_to_base_m(&number, target_base) {
                 Ok(result) => println!("-> Base {} value: {}", target_base, result),
